@@ -1,24 +1,67 @@
-#Chromatic Aberration
+# Chromatic aberration mod
 
-Fabric 客户端 Mod：在玩家相机视角渲染色差（Chromatic Aberration）后处理效果。效果强度默认随相机移动速度实时变化——速度越快，色差越明显；也可在配置里改为固定
+A Fabric client-side mod that renders a chromatic aberration post-processing effect from the player's camera. By default the strength follows camera movement speed — the faster you move, the stronger the red/blue fringing. The effect can also be pinned to a fixed strength.
 
-## 功能与配置
+## Compatibility
 
-安装 Mod Menu 后打开本 Mod 配置：
+| | |
+| --- | --- |
+| Minecraft | 1.21.2 - 1.21.3 |
+| Fabric Loader | 0.15.0 or newer |
+| Fabric API | required |
+| Mod Menu | optional (config screen) |
+| Java | 21 or newer |
 
-| 配置项 | 类型 | 默认 | 说明 |
+## Features
+
+- **Speed-driven strength** — fades in above walking speed and ramps up smoothly, so the effect reacts to how fast you are actually moving.
+- **Clean center** — the middle of the screen stays sharp; the fringing only ramps in towards the edges, keeping the crosshair readable.
+- **Fixed-strength mode** — ignore camera speed entirely and drive the effect from the slider.
+- **Idle baseline** — optionally keep a 35% effect while standing still.
+- **Iris aware** — steps aside while an Iris shader pack is active and resumes automatically when it is disabled.
+- **Free when idle** — nothing is rendered while the strength is effectively zero.
+
+## Configuration
+
+Open the config from Mod Menu; the mod works without it. Settings are saved to `config/chromaticaberration.json`.
+
+| Option | Type | Default | Description |
 | --- | --- | --- | --- |
-| 色差强度 | 滑轨 0%–200% | 100% | 强度倍率，实时生效 |
-| 禁用中心半屏无效果区 | 开关 | 关 | 开启后准星中心区域也渲染色差 |
-| 静止时也渲染色差 | 开关 | 关 | 开启后不动也有 35% 基线强度 |
-| 禁用速度改变效果强度 | 开关 | 关 | 开启后强度只由滑轨决定，不再随速度变化 |
+| Aberration intensity | Slider 0–200% | 100% | Strength multiplier, applied immediately. |
+| Disable center safe zone | Toggle | Off | Apply the effect across the whole screen, including the crosshair area. |
+| Render while idle | Toggle | Off | Keep a 35% baseline effect when you are not moving. |
+| Disable speed-based intensity | Toggle | Off | Use only the slider and ignore camera speed. |
 
-配置存于 `config/chromaticaberration.json`。未安装 Mod Menu 不影响运行。调试：游戏内按 F8 循环切换着色器调试模式。
+## Installation
 
-## 光影避让
+1. Install Fabric Loader for Minecraft 1.21.2 - 1.21.3.
+2. Put Fabric API in `mods/`; Mod Menu is optional but required for the config screen.
+3. Put the mod jar in `mods/`.
+4. Delete older copies of this mod first — Fabric refuses to start when two jars share a mod id.
 
-通过 Iris 官方 API（反射调用，无硬依赖）检测光影包：Iris 光影启用时，本 Mod 自动放弃后处理渲染，避免与光影管线抢最终画面；关闭光影后自动恢复。
+## Building
 
-⚠️ 部署时必须先删除 mods 里的旧 jar——同名 Mod ID 的两个 jar 会让 Fabric Loader 拒绝启动。
+Each branch is a complete Gradle project with the wrapper included.
 
-啥也木有
+```bash
+./gradlew build        # Linux / macOS
+gradlew.bat build      # Windows
+```
+
+The jar is written to `build/libs/`.
+
+## Iris and shader packs
+
+Shader packs are detected through the Iris API. While a pack is active the mod leaves the final image alone, so you get neither a doubled effect nor a fight over the framebuffer.
+
+## Debug key
+
+Press <kbd>F8</kbd> to cycle the shader debug modes: normal, passthrough copy, forced opaque alpha, alpha visualisation. Handy when reporting a rendering issue.
+
+## License
+
+MIT — see [LICENSE](LICENSE).
+
+---
+
+> If you have someone you love, go ahead and love them with all your heart — don't let the love of your life slip away.
