@@ -1,77 +1,77 @@
-# Chromatic aberration mod
+ Chromatic Aberration Mod
 
-Fabric 客户端模组：从玩家视角渲染色差（chromatic aberration）后处理效果。默认强度随相机移动速度变化——移动越快，红蓝分离越明显；也可以在配置中固定强度。
+A Fabric client-side mod that applies a chromatic aberration post-processing effect to the player's view. By default, the intensity follows camera movement—the more the camera moves, the stronger the red and blue separation becomes. The effect can also be configured to use a fixed intensity.
 
-## 兼容性
+## Compatibility
 
 | | |
 | --- | --- |
 | Minecraft | 1.20.1 |
-| Fabric Loader | 0.15.0 或更高 |
-| Fabric API | 必需 |
-| Mod Menu | 可选（配置界面） |
-| Java | 17 或更高 |
+| Fabric Loader | 0.15.0 or newer |
+| Fabric API | Required |
+| Mod Menu | Optional (configuration screen) |
+| Java | 17 or newer |
 
-## 特性
+## Features
 
-- **随速度变化**——超过步行速度后逐渐出现，移动越快效果越强，过渡平滑。
-- **中心保持清晰**——屏幕中间不处理色差，越靠近边缘逐渐增强，准星区域仍然清晰。
-- **固定强度模式**——完全忽略相机速度，只由滑杆决定强度。
-- **静止基线**——可选在静止时保留 35% 的效果。
-- **玩家状态触发**——默认所有状态都应用；关闭后可按移动、姿态、骑乘和环境条件筛选，选中多个条件时任意一个生效即可触发。
-- **兼容 Iris 光影**——检测到光影包启用时自动让出画面，关闭光影后自动恢复。
-- **静止零开销**——强度接近 0 时完全不渲染。
+- **Movement-responsive intensity** — the effect gradually appears when the camera moves and strengthens smoothly as movement increases.
+- **Clear center** — chromatic aberration is not applied in the middle of the screen and increases toward the edges, keeping the crosshair area clear.
+- **Direct intensity mode** — ignores camera movement and uses only the slider to determine intensity.
+- **Idle baseline** — optionally keeps 35% of the effect while standing still.
+- **Player-state triggers** — the effect applies to all states by default. When disabled, it can be limited to movement, pose, riding, and environment conditions. Multiple selected conditions use OR logic.
+- **Iris compatibility** — yields the final image automatically while an Iris shader pack is active and resumes when the shader pack is disabled.
+- **Idle zero-cost behavior** — no post-processing is rendered when intensity is effectively zero.
 
-## 配置
+## Configuration
 
-安装 Mod Menu 后可从模组列表打开配置；未安装 Mod Menu 也能正常运行。配置保存在 `config/chromaticaberration.json`。
+Install Mod Menu to open the configuration screen from the mod list. The mod still works without Mod Menu. Settings are stored in `config/chromaticaberration.json`.
 
-| 选项 | 类型 | 默认 | 说明 |
+| Option | Type | Default | Description |
 | --- | --- | --- | --- |
-| 色差强度 | 滑杆 0–200% | 100% | 强度倍率，实时生效。 |
-| 禁用中心安全区 | 开关 | 关 | 整屏都渲染色差，包括准星区域。 |
-| 静止时也渲染 | 开关 | 关 | 不移动时保留 35% 的基线强度。 |
-| 禁用速度影响 | 开关 | 关 | 只用滑杆控制强度，忽略相机速度。 |
-| 全部状态 | 开关 | 开 | 开启时不筛选玩家状态；关闭后可编辑下面四组条件。 |
-| 移动状态 | 多选 | 空 | 行走、疾跑、潜行、爬行、跳跃、下落、游泳、水下移动、漂浮、鞘翅、飞行、攀爬等。 |
-| 姿态状态 | 多选 | 空 | 站立、潜行、游泳、鞘翅、睡觉和激流旋转攻击。 |
-| 骑乘状态 | 多选 | 空 | 马、猪、炽足兽、船、矿车、骆驼和其他实体。 |
-| 环境状态 | 多选 | 空 | 水下、熔岩、反胃、夜视、水下呼吸、受到伤害和视角摇晃。 |
+| Chromatic aberration intensity | Slider, 0–200% | 100% | Intensity multiplier; changes apply immediately. |
+| Disable clear center | Toggle | Off | Applies chromatic aberration across the entire screen, including the crosshair area. |
+| Render while idle | Toggle | Off | Keeps a 35% baseline intensity while not moving. |
+| Ignore camera movement | Toggle | Off | Uses only the slider to control intensity. |
+| All states | Toggle | On | Applies the effect without filtering player states. When disabled, the four condition groups below become editable. |
+| Movement states | Multi-select | None | Walking, sprinting, sneaking, crawling, jumping, falling, swimming, underwater movement, floating, elytra flight, creative flight, spectator flight, climbing, and more. |
+| Pose states | Multi-select | None | Standing, sneaking, swimming, elytra flight, sleeping, and riptide spin attack. |
+| Riding states | Multi-select | None | Horses, pigs, striders, boats, minecarts, camels, and other entities. |
+| Environment states | Multi-select | None | Underwater, lava, nausea, night vision, water breathing, taking damage, and view bobbing. |
 
-条件采用“或”逻辑：例如同时选择“疾跑”和“水下”，两种情况分别出现时都会应用色差。关闭“全部状态”但没有选择任何条件时不会应用色差。
+Selected conditions use OR logic. For example, if both “Sprinting” and “Underwater” are selected, the effect is applied whenever either condition is active. When “All states” is disabled and no conditions are selected, the effect is not applied.
 
-## 安装
+## Installation
 
-1. 为 Minecraft 1.20.1 安装 Fabric Loader。
-2. 将 Fabric API 放入 `mods/`；Mod Menu 可选，但打开配置界面需要它。
-3. 将本模组 jar 放入 `mods/`。
-4. 先删除旧版本的本模组——两个 Mod ID 相同的 jar 会导致 Fabric 无法启动。
+1. Install Fabric Loader for Minecraft 1.20.1.
+2. Place Fabric API in `mods/`. Mod Menu is optional, but is required to open the configuration screen.
+3. Place this mod's jar in `mods/`.
+4. Remove older copies of this mod first. Fabric will not start when two jars share the same mod ID.
 
-## 构建
+## Building
 
-每个分支都是完整的 Gradle 工程，并自带 wrapper。
+Each branch is a complete Gradle project with the wrapper included.
 
 ```bash
 ./gradlew build        # Linux / macOS
 gradlew.bat build      # Windows
 ```
 
-产物输出到 `build/libs/`。
+Build output is written to `build/libs/`.
 
-本版本产物名为：
+This version's artifact is named:
 
 ```text
 chromatic-aberration-mod-beta1.2.0+mc1.20.1.jar
 ```
 
-## Iris 与光影包
+## Iris and Shader Packs
 
-通过 Iris API 检测光影包。光影启用时本模组不会碰最终画面，既不会叠加出双倍效果，也不会和光影抢 framebuffer；关闭光影后自动恢复。
+Shader packs are detected through the Iris API. While a shader pack is active, this mod does not modify the final image, preventing duplicate effects or conflicts over the framebuffer. The mod resumes automatically when the shader pack is disabled.
 
-## 调试按键
+## Debug Key
 
-按 <kbd>F8</kbd> 循环切换着色器调试模式：正常、直通复制、强制不透明 alpha、alpha 可视化。反馈渲染问题时很有用。
+Press <kbd>F8</kbd> to cycle through shader debug modes: normal, passthrough copy, force opaque alpha, and alpha visualization. This is useful when reporting rendering issues.
 
-## 许可证
+## License
 
-MIT——见 [LICENSE](LICENSE)。
+MIT — see [LICENSE](LICENSE).
