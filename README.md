@@ -34,7 +34,7 @@ Open the config from Mod Menu; the mod works without it. Settings are saved to `
 
 ## Installation
 
-1. Install Fabric Loader for Minecraft 1.21.2 - 1.21.3.
+1. Install Fabric Loader for Minecraft 1.20.1.
 2. Put Fabric API in `mods/`; Mod Menu is optional but required for the config screen.
 3. Put the mod jar in `mods/`.
 4. Delete older copies of this mod first — Fabric refuses to start when two jars share a mod id.
