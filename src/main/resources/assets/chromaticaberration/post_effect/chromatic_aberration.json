@@ -1,0 +1,34 @@
+{
+    "targets": {
+        "swap": {}
+    },
+    "passes": [
+        {
+            "vertex_shader": "chromaticaberration:post/chromatic_aberration",
+            "fragment_shader": "chromaticaberration:post/chromatic_aberration",
+            "inputs": [
+                {
+                    "sampler_name": "In",
+                    "target": "minecraft:main"
+                }
+            ],
+            "output": "swap",
+            "uniforms": [
+                { "name": "Intensity",   "type": "float" },
+                { "name": "UseDeadzone", "type": "float" },
+                { "name": "DebugMode",   "type": "float" }
+            ]
+        },
+        {
+            "vertex_shader": "chromaticaberration:post/chromatic_aberration_blit",
+            "fragment_shader": "chromaticaberration:post/chromatic_aberration_blit",
+            "inputs": [
+                {
+                    "sampler_name": "In",
+                    "target": "swap"
+                }
+            ],
+            "output": "minecraft:main"
+        }
+    ]
+}
