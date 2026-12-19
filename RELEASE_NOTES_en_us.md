@@ -4,14 +4,8 @@ Release date: 2026-12-19
 
 ## Changes
 
-- Apply to all states is enabled by default; player-state filtering remains available.
-- Added Disable Iris yielding; the mod yields to shader packs by default.
+- Added Disable Iris yielding.
 - Removed F8 and moved debug mode into the configuration menu.
-- Added French and Russian configuration text.
-- Fixed Normal walking detection on 1.20.2.
-- Fixed Mixin mappings and startup errors on 1.21.6 - 1.21.11.
-- Fixed abrupt effect transitions on 26.1 and 26.2 when state filtering or fixed-strength mode is used.
-- Fixed unresolved jar metadata placeholders on 1.20.1.
 
 ## Versions
 
