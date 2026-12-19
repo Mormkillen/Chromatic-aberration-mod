@@ -70,7 +70,6 @@ public final class AberrationConfig {
 					// Clamp into the supported range; guards against hand-edited junk.
 					config.intensityMultiplier = Math.max(0.0f, Math.min(2.0f, config.intensityMultiplier));
 					config.debugMode = Math.max(0, Math.min(3, config.debugMode));
-					// Older config files do not contain the state filter field.
 					if (!json.has("applyAllStates")) {
 						config.applyAllStates = false;
 						if (config.triggerStates == null || config.triggerStates.isEmpty()) {

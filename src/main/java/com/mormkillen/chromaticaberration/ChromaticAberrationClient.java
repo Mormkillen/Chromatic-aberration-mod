@@ -28,7 +28,7 @@ public class ChromaticAberrationClient implements ClientModInitializer {
 		ResourceManagerHelper.get(ResourceType.CLIENT_RESOURCES).registerReloadListener(new SimpleSynchronousResourceReloadListener() {
 			@Override
 			public Identifier getFabricId() {
-				return new Identifier(MOD_ID, "shader_reload");
+				return Identifier.of(MOD_ID, "shader_reload");
 			}
 
 			@Override

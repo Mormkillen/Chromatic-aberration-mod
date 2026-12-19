@@ -3,7 +3,7 @@ plugins {
 	id 'java'
 }
 
-// Version names follow the branch convention in gradle.properties.
+// Version names follow the value in gradle.properties.
 def mcTag = project.findProperty("mc_tag")?.toString()?.trim()
 version = project.mod_version + (mcTag ? "+mc" + mcTag : "")
 group = project.maven_group

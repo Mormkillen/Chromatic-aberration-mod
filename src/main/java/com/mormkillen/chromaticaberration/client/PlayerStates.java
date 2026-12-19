@@ -18,56 +18,46 @@ import net.minecraft.util.math.Vec3d;
 import java.util.List;
 import java.util.Set;
 
-/**
- * Player states that can be used as trigger conditions on 1.20.5-1.20.6.
- *
- * Only states that actually exist in this version are listed. Conditions that
- * were added by later versions (spear charge, mace damage, the happy ghast)
- * are intentionally absent instead of being dead entries.
- */
 public final class PlayerStates {
     public static final String MOVEMENT = "movement";
     public static final String POSE = "pose";
     public static final String RIDING = "riding";
     public static final String ENVIRONMENT = "environment";
 
-    public static final String WALKING = "walking";
-    public static final String SPRINTING = "sprinting";
-    public static final String SNEAKING = "sneaking";
-    public static final String CRAWLING = "crawling";
-    public static final String JUMPING = "jumping";
-    public static final String FALLING = "falling";
-    public static final String SWIMMING = "swimming";
-    public static final String UNDERWATER_MOVEMENT = "underwater_movement";
-    public static final String FLOATING = "floating";
-    public static final String ELYTRA = "elytra";
-    public static final String CREATIVE_FLYING = "creative_flying";
-    public static final String SPECTATOR_FLYING = "spectator_flying";
-    public static final String CLIMBING = "climbing";
-    public static final String VINE_CLIMBING = "vine_climbing";
-
-    public static final String POSE_STANDING = "pose_standing";
-    public static final String POSE_CROUCHING = "pose_crouching";
-    public static final String POSE_SWIMMING = "pose_swimming";
-    public static final String POSE_FALL_FLYING = "pose_fall_flying";
-    public static final String POSE_SLEEPING = "pose_sleeping";
-    public static final String SPIN_ATTACK = "spin_attack";
-
-    public static final String RIDE_HORSE = "ride_horse";
-    public static final String RIDE_PIG = "ride_pig";
-    public static final String RIDE_STRIDER = "ride_strider";
-    public static final String RIDE_BOAT = "ride_boat";
-    public static final String RIDE_MINECART = "ride_minecart";
-    public static final String RIDE_CAMEL = "ride_camel";
-    public static final String RIDE_OTHER = "ride_other";
-
-    public static final String UNDERWATER = "underwater";
-    public static final String IN_LAVA = "in_lava";
-    public static final String NAUSEA = "nausea";
-    public static final String NIGHT_VISION = "night_vision";
-    public static final String WATER_BREATHING = "water_breathing";
-    public static final String HURT = "hurt";
-    public static final String VIEW_BOBBING = "view_bobbing";
+    private static final String WALKING = "walking";
+    private static final String SPRINTING = "sprinting";
+    private static final String SNEAKING = "sneaking";
+    private static final String CRAWLING = "crawling";
+    private static final String JUMPING = "jumping";
+    private static final String FALLING = "falling";
+    private static final String SWIMMING = "swimming";
+    private static final String UNDERWATER_MOVEMENT = "underwater_movement";
+    private static final String FLOATING = "floating";
+    private static final String ELYTRA = "elytra";
+    private static final String CREATIVE_FLYING = "creative_flying";
+    private static final String SPECTATOR_FLYING = "spectator_flying";
+    private static final String CLIMBING = "climbing";
+    private static final String VINE_CLIMBING = "vine_climbing";
+    private static final String POSE_STANDING = "pose_standing";
+    private static final String POSE_CROUCHING = "pose_crouching";
+    private static final String POSE_SWIMMING = "pose_swimming";
+    private static final String POSE_FALL_FLYING = "pose_fall_flying";
+    private static final String POSE_SLEEPING = "pose_sleeping";
+    private static final String SPIN_ATTACK = "spin_attack";
+    private static final String RIDE_HORSE = "ride_horse";
+    private static final String RIDE_PIG = "ride_pig";
+    private static final String RIDE_STRIDER = "ride_strider";
+    private static final String RIDE_BOAT = "ride_boat";
+    private static final String RIDE_MINECART = "ride_minecart";
+    private static final String RIDE_CAMEL = "ride_camel";
+    private static final String RIDE_OTHER = "ride_other";
+    private static final String UNDERWATER = "underwater";
+    private static final String IN_LAVA = "in_lava";
+    private static final String NAUSEA = "nausea";
+    private static final String NIGHT_VISION = "night_vision";
+    private static final String WATER_BREATHING = "water_breathing";
+    private static final String HURT = "hurt";
+    private static final String VIEW_BOBBING = "view_bobbing";
 
     public static final List<Group> GROUPS = List.of(
             new Group(MOVEMENT, List.of(
@@ -102,7 +92,6 @@ public final class PlayerStates {
         return false;
     }
 
-    /** True when at least one of the selected conditions is currently active. */
     public static boolean matches(MinecraftClient client, Set<String> selected) {
         if (selected == null || selected.isEmpty()) {
             return false;
@@ -131,9 +120,10 @@ public final class PlayerStates {
             case SPRINTING -> player.isSprinting();
             case SNEAKING -> player.isSneaking();
             case CRAWLING -> player.isCrawling();
-            case JUMPING -> !player.isOnGround() && velocity.y > 0.0 && !player.isFallFlying();
+            case JUMPING -> !player.isOnGround() && velocity.y > 0.0
+                    && !player.isFallFlying() && !player.isSwimming() && !player.isClimbing();
             case FALLING -> !player.isOnGround() && velocity.y < -0.1
-                    && !player.isFallFlying() && !player.isSwimming();
+                    && !player.isFallFlying() && !player.isSwimming() && !player.isClimbing();
             case SWIMMING -> player.isSwimming();
             case UNDERWATER_MOVEMENT -> player.isSubmergedInWater() && horizontal > 0.02;
             case FLOATING -> player.isTouchingWater() && !player.isSubmergedInWater();

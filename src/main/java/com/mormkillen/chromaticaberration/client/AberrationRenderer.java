@@ -31,7 +31,7 @@ import java.io.IOException;
  */
 public final class AberrationRenderer {
 	// NOTE: the constructor reads the post JSON from this exact resource path.
-	private static final Identifier SHADER_ID = new Identifier(ChromaticAberrationClient.MOD_ID, "shaders/post/chromatic_aberration.json");
+	private static final Identifier SHADER_ID = Identifier.of(ChromaticAberrationClient.MOD_ID, "shaders/post/chromatic_aberration.json");
 
 	/** Camera speed (blocks/second) below which the effect fades to zero. */
 	private static final float MIN_SPEED = 1.5f;
@@ -175,7 +175,8 @@ public final class AberrationRenderer {
 				processor.setupDimensions(framebuffer.textureWidth, framebuffer.textureHeight);
 				lastWidth = framebuffer.textureWidth;
 				lastHeight = framebuffer.textureHeight;
-				// Cache the Intensity uniform through the post-effect pass.
+				// Cache the Intensity uniform of our pass (1.20.1 has no
+				// PostEffectProcessor#setUniformValue, so we go through the pass).
 				intensityUniform = null;
 				deadzoneUniform = null;
 				debugModeUniform = null;
