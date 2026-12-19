@@ -1,0 +1,10 @@
+{
+	"mappings": {
+		"com/mormkillen/chromaticaberration/mixin/GameRendererMixin": {
+			"render": "Lnet/minecraft/class_757;method_3192(Lnet/minecraft/class_9779;Z)V"
+		},
+		"com/mormkillen/chromaticaberration/mixin/PostEffectProcessorAccessor": {
+			"passes": "field_1497:Ljava/util/List;"
+		}
+	}
+}
