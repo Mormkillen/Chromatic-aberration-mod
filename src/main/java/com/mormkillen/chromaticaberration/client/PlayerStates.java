@@ -126,12 +126,8 @@ public final class PlayerStates {
         Entity vehicle = player.getVehicle();
 
         return switch (id) {
-			case WALKING -> !player.isSprinting() && !player.isSneaking()
-					&& !player.input.jumping && player.getVehicle() == null
-					&& !player.isSwimming() && !player.isTouchingWater()
-					&& !player.isFallFlying() && !player.getAbilities().flying
-                    && (Math.abs(player.input.movementForward) > 1.0E-4f
-                    || Math.abs(player.input.movementSideways) > 1.0E-4f);
+            case WALKING -> player.isOnGround() && horizontal > 0.06
+                    && !player.isSprinting() && !player.isSneaking();
             case SPRINTING -> player.isSprinting();
             case SNEAKING -> player.isSneaking();
             case CRAWLING -> player.isCrawling();

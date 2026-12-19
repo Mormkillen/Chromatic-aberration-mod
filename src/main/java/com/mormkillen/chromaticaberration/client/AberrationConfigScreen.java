@@ -37,7 +37,7 @@ public class AberrationConfigScreen extends Screen {
 	protected void init() {
 		AberrationConfig config = AberrationConfig.get();
 		this.stateButtons.clear();
-		ConfigList list = new ConfigList(this.client, this.width, this.height, 30, this.height - 30);
+		ConfigList list = new ConfigList(this.client, this.width, this.height, 30);
 		this.addDrawableChild(list);
 
 		// 1. Intensity multiplier slider (0% - 200%)
@@ -165,8 +165,8 @@ public class AberrationConfigScreen extends Screen {
 	}
 
 	private static final class ConfigList extends ElementListWidget<ConfigEntry> {
-		ConfigList(MinecraftClient client, int width, int height, int top, int bottom) {
-			super(client, width, height, top, bottom, ROW_GAP);
+		ConfigList(MinecraftClient client, int width, int height, int top) {
+			super(client, width, height, top, ROW_GAP);
 			this.setRenderBackground(false);
 		}
 
