@@ -44,10 +44,10 @@ public final class AberrationConfig {
 	public int debugMode = 0;
 
 	/** When true, the effect applies without filtering by player state. */
-	public boolean applyAllStates = false;
+	public boolean applyAllStates = true;
 
 	/** Player states that enable the effect when applyAllStates is false. */
-	public Set<String> triggerStates = new LinkedHashSet<>(Set.of("walking"));
+	public Set<String> triggerStates = new LinkedHashSet<>();
 
 	public static synchronized AberrationConfig get() {
 		if (instance == null) {
@@ -71,10 +71,8 @@ public final class AberrationConfig {
 					config.intensityMultiplier = Math.max(0.0f, Math.min(2.0f, config.intensityMultiplier));
 					config.debugMode = Math.max(0, Math.min(3, config.debugMode));
 					if (!json.has("applyAllStates")) {
-						config.applyAllStates = false;
-						if (config.triggerStates == null || config.triggerStates.isEmpty()) {
-							config.triggerStates = new LinkedHashSet<>(Set.of("walking"));
-						}
+						config.applyAllStates = true;
+						config.triggerStates = new LinkedHashSet<>();
 					}
 					config.triggerStates = sanitizeStates(config.triggerStates);
 					return config;
