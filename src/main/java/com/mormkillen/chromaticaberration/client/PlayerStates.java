@@ -19,7 +19,7 @@ import java.util.List;
 import java.util.Set;
 
 /**
- * Player states that can be used as trigger conditions on 1.20.2-1.20.4.
+ * Player states that can be used as trigger conditions on 1.20.5-1.20.6.
  *
  * Only states that actually exist in this version are listed. Conditions that
  * were added by later versions (spear charge, mace damage, the happy ghast)

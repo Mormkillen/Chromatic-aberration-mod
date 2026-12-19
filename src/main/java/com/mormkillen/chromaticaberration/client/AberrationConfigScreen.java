@@ -167,7 +167,6 @@ public class AberrationConfigScreen extends Screen {
 	private static final class ConfigList extends ElementListWidget<ConfigEntry> {
 		ConfigList(MinecraftClient client, int width, int height, int top) {
 			super(client, width, height, top, ROW_GAP);
-			this.setRenderBackground(false);
 		}
 
 		void addWidget(ClickableWidget widget) {

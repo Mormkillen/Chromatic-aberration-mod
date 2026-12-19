@@ -1,7 +1,7 @@
 {
   "mappings": {
     "com/mormkillen/chromaticaberration/mixin/GameRendererMixin": {
-      "renderWorld": "Lnet/minecraft/class_757;method_3188(FJLnet/minecraft/class_4587;)V"
+      "renderWorld": "Lnet/minecraft/class_757;method_3188(FJ)V"
     },
     "com/mormkillen/chromaticaberration/mixin/PostEffectProcessorAccessor": {
       "passes": "field_1497:Ljava/util/List;"

@@ -3,7 +3,6 @@ package com.mormkillen.chromaticaberration.mixin;
 import com.mormkillen.chromaticaberration.ChromaticAberrationClient;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.render.GameRenderer;
-import net.minecraft.client.util.math.MatrixStack;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -18,7 +17,7 @@ public abstract class GameRendererMixin {
 	 * (creeper / spectator vision), so RenderSystem state stays consistent.
 	 */
 	@Inject(method = "renderWorld", at = @At("TAIL"))
-	private void chromaticaberration$applyAberration(float tickDelta, long limitTime, MatrixStack matrices, CallbackInfo ci) {
+	private void chromaticaberration$applyAberration(float tickDelta, long limitTime, CallbackInfo ci) {
 		ChromaticAberrationClient.renderer().onWorldRendered(MinecraftClient.getInstance(), tickDelta);
 	}
 }

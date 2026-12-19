@@ -8,11 +8,11 @@ condition by default.
 
 | | |
 | --- | --- |
-| Minecraft | 1.20.3 - 1.20.4 |
+| Minecraft | 1.20.5 - 1.20.6 |
 | Fabric Loader | 0.15.0 or newer |
 | Fabric API | required |
 | Mod Menu | optional |
-| Java | 17 or newer |
+| Java | 21 or newer |
 
 ## Features
 
@@ -48,7 +48,7 @@ The mod version is `beta1.2.0`.
 
 ## Installation
 
-Install Fabric Loader and Fabric API for Minecraft 1.20.3 - 1.20.4, then place
+Install Fabric Loader and Fabric API for Minecraft 1.20.5 - 1.20.6, then place
 the mod jar in the instance's `mods` folder. Mod Menu is optional.
 
 ## License
