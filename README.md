@@ -1,8 +1,7 @@
 # Chromatic Aberration Mod
 
 A Fabric client-side mod that renders a configurable chromatic aberration
-post-processing effect. Normal walking is the only enabled player-state
-condition by default.
+post-processing effect. All player-state conditions are enabled by default.
 
 ## Compatibility
 
@@ -18,7 +17,7 @@ condition by default.
 
 - Camera-speed-driven intensity with smooth fade in and fade out
 - Optional fixed intensity and idle baseline modes
-- Player-state filtering, with walking selected and all other states disabled by default
+- Player-state filtering, with Apply to all states enabled by default
 - Iris shader-pack yielding and an optional override
 - Built-in shader debug modes
 - English, Simplified Chinese, French, and Russian configuration text
@@ -29,8 +28,8 @@ Open the configuration from Mod Menu. Settings are saved to
 `config/chromaticaberration.json`.
 
 Defaults are 100% intensity, disabled center deadzone, disabled idle rendering,
-smooth speed scaling, Iris yielding enabled, normal debug mode, and walking as
-the only selected state condition.
+smooth speed scaling, Iris yielding enabled, normal debug mode, and Apply to all
+states enabled. Individual state conditions start unselected.
 
 ## Building
 
