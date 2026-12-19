@@ -8,7 +8,7 @@ condition by default.
 
 | | |
 | --- | --- |
-| Minecraft | 1.20.1 |
+| Minecraft | 1.20.2 |
 | Fabric Loader | 0.15.0 or newer |
 | Fabric API | required |
 | Mod Menu | optional |
@@ -44,11 +44,11 @@ On Windows:
 .\gradlew.bat build
 ```
 
-The mod version is `beta-1.2.1`.
+The mod version is `beta1.2.0`.
 
 ## Installation
 
-Install Fabric Loader and Fabric API for Minecraft 1.20.1, then place the mod
+Install Fabric Loader and Fabric API for Minecraft 1.20.2, then place the mod
 jar in the instance's `mods` folder. Mod Menu is optional.
 
 ## License

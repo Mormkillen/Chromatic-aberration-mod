@@ -19,7 +19,7 @@ import java.util.List;
 import java.util.Set;
 
 /**
- * Player states that can be used as trigger conditions on 1.20.1.
+ * Player states that can be used as trigger conditions on 1.20.2-1.20.4.
  *
  * Only states that actually exist in this version are listed. Conditions that
  * were added by later versions (spear charge, mace damage, the happy ghast)
@@ -126,8 +126,12 @@ public final class PlayerStates {
         Entity vehicle = player.getVehicle();
 
         return switch (id) {
-            case WALKING -> player.isOnGround() && horizontal > 0.06
-                    && !player.isSprinting() && !player.isSneaking();
+			case WALKING -> !player.isSprinting() && !player.isSneaking()
+					&& !player.input.jumping && player.getVehicle() == null
+					&& !player.isSwimming() && !player.isTouchingWater()
+					&& !player.isFallFlying() && !player.getAbilities().flying
+                    && (Math.abs(player.input.movementForward) > 1.0E-4f
+                    || Math.abs(player.input.movementSideways) > 1.0E-4f);
             case SPRINTING -> player.isSprinting();
             case SNEAKING -> player.isSneaking();
             case CRAWLING -> player.isCrawling();

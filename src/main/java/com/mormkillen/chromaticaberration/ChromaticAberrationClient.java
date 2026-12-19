@@ -37,6 +37,8 @@ public class ChromaticAberrationClient implements ClientModInitializer {
 			}
 		});
 
+
+
 		LOGGER.info("Chromatic aberration mod initialized");
 	}
 }

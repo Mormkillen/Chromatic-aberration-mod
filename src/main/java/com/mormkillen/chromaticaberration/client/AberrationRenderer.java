@@ -56,6 +56,7 @@ public final class AberrationRenderer {
 	private int lastWidth = -1;
 	private int lastHeight = -1;
 
+
 	private Vec3d prevCameraPos = null;
 	private long prevFrameNanos = -1L;
 	private float intensity = 0.0f;
@@ -64,12 +65,13 @@ public final class AberrationRenderer {
 	public void onWorldRendered(MinecraftClient client, float tickDelta) {
 		updateIntensity(client);
 
-		AberrationConfig config = AberrationConfig.get();
-		if (!config.disableIrisYielding && IrisCompat.isShaderPackActive()) {
+		// A shader pack owns the final image; never fight it for rendering.
+		if (!AberrationConfig.get().disableIrisYielding && IrisCompat.isShaderPackActive()) {
 			return;
 		}
-		int debugMode = Math.max(0, Math.min(3, config.debugMode));
 
+		AberrationConfig config = AberrationConfig.get();
+		int debugMode = Math.max(0, Math.min(3, config.debugMode));
 		// Speed scaling off: the slider is the only source of intensity.
 		float effectiveIntensity = config.disableSpeedScaling
 				? config.intensityMultiplier
@@ -173,8 +175,7 @@ public final class AberrationRenderer {
 				processor.setupDimensions(framebuffer.textureWidth, framebuffer.textureHeight);
 				lastWidth = framebuffer.textureWidth;
 				lastHeight = framebuffer.textureHeight;
-				// Cache the Intensity uniform of our pass (1.20.1 has no
-				// PostEffectProcessor#setUniformValue, so we go through the pass).
+				// Cache the Intensity uniform through the post-effect pass.
 				intensityUniform = null;
 				deadzoneUniform = null;
 				debugModeUniform = null;

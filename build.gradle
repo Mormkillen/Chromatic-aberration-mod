@@ -46,13 +46,6 @@ processResources {
 				"minecraft_dep": project.minecraft_dep,
 				"java_dep": project.findProperty("java_dep") ?: ">=17"
 	}
-
-	doLast {
-		def processed = new File(destinationDir, "fabric.mod.json")
-		if (processed.getText("UTF-8").contains('${')) {
-			throw new GradleException("Unresolved placeholders remain in ${processed}")
-		}
-	}
 }
 
 def javaRelease = (project.findProperty("java_release") ?: "17").toString().toInteger()

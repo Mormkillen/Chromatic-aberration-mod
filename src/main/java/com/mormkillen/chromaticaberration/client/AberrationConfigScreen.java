@@ -75,6 +75,7 @@ public class AberrationConfigScreen extends Screen {
 		for (PlayerStates.Group group : PlayerStates.GROUPS) {
 			list.addHeader(Text.translatable("config.chromaticaberration.group." + group.id()));
 			if (PlayerStates.MOVEMENT.equals(group.id())) {
+				// Apply to all states, or limit the effect to selected conditions
 				list.addWidget(CyclingButtonWidget.onOffBuilder(config.applyAllStates)
 						.build(0, 0, ROW_WIDTH, ROW_HEIGHT,
 								Text.translatable("config.chromaticaberration.apply_all_states"),
@@ -109,7 +110,7 @@ public class AberrationConfigScreen extends Screen {
 
 	@Override
 	public void render(DrawContext context, int mouseX, int mouseY, float delta) {
-		this.renderBackground(context);
+		this.renderBackground(context, mouseX, mouseY, delta);
 		super.render(context, mouseX, mouseY, delta);
 		AberrationConfig config = AberrationConfig.get();
 		Text stateMode = config.applyAllStates
@@ -167,7 +168,6 @@ public class AberrationConfigScreen extends Screen {
 		ConfigList(MinecraftClient client, int width, int height, int top, int bottom) {
 			super(client, width, height, top, bottom, ROW_GAP);
 			this.setRenderBackground(false);
-			this.setRenderHorizontalShadows(false);
 		}
 
 		void addWidget(ClickableWidget widget) {
